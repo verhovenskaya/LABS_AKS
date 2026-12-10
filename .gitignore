@@ -1,0 +1,16 @@
+# GlassFish server files
+Servers/
+
+# Maven build
+**/target/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Java compiled files
+*.class
+
+# Logs
+*.log

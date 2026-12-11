@@ -10,6 +10,7 @@
     </h1>
 
     <form th:action="@{/researches}" th:object="${research}" method="post">
+        <input type="hidden" th:field="*{id}">
 
         <label>Название:</label>
         <input type="text" th:field="*{title}" required>

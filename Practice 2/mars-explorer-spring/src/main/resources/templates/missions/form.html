@@ -10,6 +10,7 @@
     </h1>
 
     <form th:action="@{/missions}" th:object="${mission}" method="post">
+        <input type="hidden" th:field="*{id}">
 
         <label>Название:</label>
         <input type="text" th:field="*{name}" required>

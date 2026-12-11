@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mars Explorer — Rover Form</title>
+</head>
+<body>
+    <h1 th:text="${rover.id == null ? 'Добавить ровера' : 'Редактировать ровера'}">
+        Форма ровера
+    </h1>
+
+    <form th:action="@{/rovers}" th:object="${rover}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Название:</label>
+        <input type="text" th:field="*{name}" required>
+        <br><br>
+
+        <label>Год запуска:</label>
+        <input type="number" th:field="*{launchYear}" required>
+        <br><br>
+
+        <label>Статус:</label>
+        <select th:field="*{status}" required>
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+            <option value="LOST">LOST</option>
+        </select>
+        <br><br>
+
+        <label>Дата посадки:</label>
+        <input type="date" th:field="*{landingDate}">
+        <br><br>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <br>
+    <a th:href="@{/rovers}">Вернуться к списку</a>
+</body>
+</html>

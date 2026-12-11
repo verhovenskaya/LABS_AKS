@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mars Explorer — Researches</title>
+</head>
+<body>
+    <h1>Mars Explorer — Список исследований</h1>
+
+    <a th:href="@{/researches/new}">Добавить исследование</a>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Дата исследования</th>
+                <th>Миссия</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="research : ${researches}">
+                <td th:text="${research.id}"></td>
+                <td th:text="${research.title}"></td>
+                <td th:text="${research.description}"></td>
+                <td th:text="${research.researchDate}"></td>
+                <td th:text="${research.mission.name}"></td>
+                <td>
+                    <a th:href="@{/researches/edit/{id}(id=${research.id})}">Изменить</a>
+
+                    <form th:action="@{/researches/delete/{id}(id=${research.id})}"
+                          method="post">
+                        <button type="submit">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

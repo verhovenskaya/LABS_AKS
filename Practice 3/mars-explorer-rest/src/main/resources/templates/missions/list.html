@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mars Explorer — Missions</title>
+</head>
+<body>
+    <h1>Mars Explorer — Список миссий</h1>
+
+    <a th:href="@{/missions/new}">Добавить миссию</a>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Цель</th>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Ровер</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="mission : ${missions}">
+                <td th:text="${mission.id}"></td>
+                <td th:text="${mission.name}"></td>
+                <td th:text="${mission.objective}"></td>
+                <td th:text="${mission.startDate}"></td>
+                <td th:text="${mission.endDate}"></td>
+                <td th:text="${mission.rover.name}"></td>
+                <td>
+                    <a th:href="@{/missions/edit/{id}(id=${mission.id})}">Изменить</a>
+
+                    <form th:action="@{/missions/delete/{id}(id=${mission.id})}"
+                          method="post">
+                        <button type="submit">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

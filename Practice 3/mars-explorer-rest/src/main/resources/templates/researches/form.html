@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mars Explorer — Research Form</title>
+</head>
+<body>
+    <h1 th:text="${research.id == null ? 'Добавить исследование' : 'Редактировать исследование'}">
+        Форма исследования
+    </h1>
+
+    <form th:action="@{/researches}" th:object="${research}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Название:</label>
+        <input type="text" th:field="*{title}" required>
+        <br><br>
+
+        <label>Описание:</label>
+        <textarea th:field="*{description}" required></textarea>
+        <br><br>
+
+        <label>Дата исследования:</label>
+        <input type="date" th:field="*{researchDate}" required>
+        <br><br>
+
+        <label>Миссия:</label>
+        <select name="missionId" required>
+            <option value="">Выберите миссию</option>
+            <option th:each="mission : ${missions}"
+                    th:value="${mission.id}"
+                    th:text="${mission.name}"
+                    th:selected="${research.mission != null and research.mission.id == mission.id}">
+            </option>
+        </select>
+        <br><br>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <br>
+    <a th:href="@{/researches}">Вернуться к списку</a>
+</body>
+</html>

@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Исследования — Mars Explorer</title>
+    <meta charset="UTF-8" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1ed;
+            color: #302a27;
+        }
+
+        header {
+            background: #8c3f2b;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 80px;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 15px 8px 0 0;
+            border: none;
+            border-radius: 5px;
+            background: #8c3f2b;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #682c1e;
+        }
+
+        .delete {
+            background: #a83232;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f7eee9;
+        }
+
+        .messages {
+            color: #a83232;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <header>
+        <h1>Научные исследования</h1>
+        <p>Mars Explorer</p>
+    </header>
+
+    <main>
+
+        <h:link outcome="index" value="← На главную"/>
+
+        <h:messages styleClass="messages"/>
+
+        <section class="panel">
+            <h2>#{researchController.selectedId == null ? 'Добавить исследование' : 'Редактировать исследование'}</h2>
+
+            <h:form>
+
+                <label>Название исследования</label>
+                <h:inputText value="#{researchController.research.title}"
+                             required="true"
+                             requiredMessage="Введите название исследования"/>
+
+                <label>Описание</label>
+                <h:inputTextarea value="#{researchController.research.description}"
+                                 required="true"
+                                 requiredMessage="Введите описание исследования"
+                                 rows="4"/>
+
+                <label>Дата исследования</label>
+                <h:inputText value="#{researchController.research.researchDate}"
+                             required="true"
+                             requiredMessage="Укажите дату исследования">
+                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                </h:inputText>
+
+                <label>Миссия</label>
+                <h:selectOneMenu value="#{researchController.selectedMissionId}"
+                                 required="true"
+                                 requiredMessage="Выберите миссию">
+                    <f:selectItem itemLabel="Выберите миссию"
+                                  itemValue="#{null}"
+                                  noSelectionOption="true"/>
+                    <f:selectItems value="#{researchController.missions}"
+                                   var="mission"
+                                   itemValue="#{mission.id}"
+                                   itemLabel="#{mission.name}"/>
+                </h:selectOneMenu>
+
+                <h:commandButton value="Сохранить"
+                                 action="#{researchController.save}"/>
+
+                <h:commandButton value="Отмена"
+                                 action="#{researchController.cancel}"
+                                 immediate="true"/>
+
+            </h:form>
+        </section>
+
+        <section class="panel">
+            <h2>Список исследований</h2>
+
+            <h:form>
+                <h:dataTable value="#{researchController.researches}"
+                             var="research"
+                             rendered="#{not empty researchController.researches}">
+
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{research.id}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Название</f:facet>
+                        #{research.title}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Описание</f:facet>
+                        #{research.description}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Дата</f:facet>
+                        #{research.researchDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Миссия</f:facet>
+                        #{research.mission.name}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Действия</f:facet>
+
+                        <h:commandButton value="Изменить"
+                                         action="#{researchController.edit(research)}"/>
+
+                        <h:commandButton value="Удалить"
+                                         action="#{researchController.delete(research.id)}"
+                                         onclick="return confirm('Удалить это исследование?');"
+                                         styleClass="delete"/>
+                    </h:column>
+
+                </h:dataTable>
+
+                <h:outputText value="Исследования пока не добавлены."
+                              rendered="#{empty researchController.researches}"/>
+            </h:form>
+        </section>
+
+    </main>
+
+</h:body>
+</html>

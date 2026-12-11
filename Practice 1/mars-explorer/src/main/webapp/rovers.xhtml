@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Марсоходы — Mars Explorer</title>
+    <meta charset="UTF-8" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1ed;
+            color: #302a27;
+        }
+
+        header {
+            background: #8c3f2b;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 10px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button, .button {
+            padding: 10px 16px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #8c3f2b;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover, .button:hover {
+            background: #682c1e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f7eee9;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .delete {
+            background: #a83232;
+        }
+
+        .messages {
+            color: #a83232;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <header>
+        <h1>Управление марсоходами</h1>
+        <p>Mars Explorer</p>
+    </header>
+
+    <main>
+
+        <h:link outcome="index" value="← На главную"/>
+
+        <h:messages styleClass="messages"/>
+
+        <section class="panel">
+            <h2>#{roverController.selectedId == null ? 'Добавить марсоход' : 'Редактировать марсоход'}</h2>
+
+            <h:form>
+
+                <label>Название</label>
+                <h:inputText value="#{roverController.rover.name}"
+                             required="true"
+                             requiredMessage="Введите название марсохода"/>
+
+                <label>Год запуска</label>
+                <h:inputText value="#{roverController.rover.launchYear}"
+                             required="true"
+                             requiredMessage="Введите год запуска">
+                    <f:validateLongRange minimum="1950" maximum="2100"/>
+                </h:inputText>
+
+                <label>Статус</label>
+                <h:selectOneMenu value="#{roverController.rover.status}"
+                                 required="true">
+                    <f:selectItem itemLabel="Выберите статус" itemValue=""
+                                  noSelectionOption="true"/>
+                    <f:selectItem itemLabel="Активен" itemValue="ACTIVE"/>
+                    <f:selectItem itemLabel="Неактивен" itemValue="INACTIVE"/>
+                    <f:selectItem itemLabel="Потерян" itemValue="LOST"/>
+                </h:selectOneMenu>
+
+                <label>Дата посадки</label>
+                <h:inputText value="#{roverController.rover.landingDate}">
+                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                </h:inputText>
+
+                <h:commandButton value="Сохранить"
+                                 action="#{roverController.save}"/>
+
+                <h:commandButton value="Отмена"
+                                 action="#{roverController.cancel}"
+                                 immediate="true"/>
+
+            </h:form>
+        </section>
+
+        <section class="panel">
+            <h2>Список марсоходов</h2>
+
+            <h:form>
+                <h:dataTable value="#{roverController.rovers}" var="rover"
+                             rendered="#{not empty roverController.rovers}">
+
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{rover.id}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Название</f:facet>
+                        #{rover.name}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Год запуска</f:facet>
+                        #{rover.launchYear}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Статус</f:facet>
+                        #{rover.status}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Дата посадки</f:facet>
+                        #{rover.landingDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Действия</f:facet>
+
+                        <h:commandButton value="Изменить"
+                                         action="#{roverController.edit(rover)}"/>
+
+                        <h:commandButton value="Удалить"
+                                         action="#{roverController.delete(rover.id)}"
+                                         onclick="return confirm('Удалить этот марсоход?');"
+                                         styleClass="delete"/>
+                    </h:column>
+
+                </h:dataTable>
+
+                <h:outputText value="Марсоходы пока не добавлены."
+                              rendered="#{empty roverController.rovers}"/>
+            </h:form>
+        </section>
+
+    </main>
+
+</h:body>
+</html>

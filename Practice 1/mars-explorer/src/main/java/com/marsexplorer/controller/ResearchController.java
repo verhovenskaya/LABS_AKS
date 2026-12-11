@@ -28,6 +28,7 @@ public class ResearchController implements Serializable {
     private Research research = new Research();
 
     private Long selectedId;
+    private Long selectedMissionId;
 
     public List<Research> getResearches() {
         return researchService.findAll();
@@ -41,19 +42,22 @@ public class ResearchController implements Serializable {
         return research;
     }
 
-    public void setResearch(Research research) {
-        this.research = research;
-    }
-
     public Long getSelectedId() {
         return selectedId;
     }
 
-    public void setSelectedId(Long selectedId) {
-        this.selectedId = selectedId;
+    public Long getSelectedMissionId() {
+        return selectedMissionId;
+    }
+
+    public void setSelectedMissionId(Long selectedMissionId) {
+        this.selectedMissionId = selectedMissionId;
     }
 
     public void save() {
+        Mission mission = missionService.findById(selectedMissionId);
+        research.setMission(mission);
+
         if (selectedId == null) {
             researchService.create(research);
         } else {
@@ -72,6 +76,7 @@ public class ResearchController implements Serializable {
         );
 
         selectedId = selectedResearch.getId();
+        selectedMissionId = selectedResearch.getMission().getId();
     }
 
     public void delete(Long id) {
@@ -81,5 +86,6 @@ public class ResearchController implements Serializable {
     public void cancel() {
         research = new Research();
         selectedId = null;
+        selectedMissionId = null;
     }
 }

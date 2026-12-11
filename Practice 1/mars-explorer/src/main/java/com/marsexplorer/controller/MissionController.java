@@ -28,6 +28,7 @@ public class MissionController implements Serializable {
     private Mission mission = new Mission();
 
     private Long selectedId;
+    private Long selectedRoverId;
 
     public List<Mission> getMissions() {
         return missionService.findAll();
@@ -41,19 +42,22 @@ public class MissionController implements Serializable {
         return mission;
     }
 
-    public void setMission(Mission mission) {
-        this.mission = mission;
-    }
-
     public Long getSelectedId() {
         return selectedId;
     }
 
-    public void setSelectedId(Long selectedId) {
-        this.selectedId = selectedId;
+    public Long getSelectedRoverId() {
+        return selectedRoverId;
+    }
+
+    public void setSelectedRoverId(Long selectedRoverId) {
+        this.selectedRoverId = selectedRoverId;
     }
 
     public void save() {
+        Rover rover = roverService.findById(selectedRoverId);
+        mission.setRover(rover);
+
         if (selectedId == null) {
             missionService.create(mission);
         } else {
@@ -73,6 +77,7 @@ public class MissionController implements Serializable {
         );
 
         selectedId = selectedMission.getId();
+        selectedRoverId = selectedMission.getRover().getId();
     }
 
     public void delete(Long id) {
@@ -82,5 +87,6 @@ public class MissionController implements Serializable {
     public void cancel() {
         mission = new Mission();
         selectedId = null;
+        selectedRoverId = null;
     }
 }

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Миссии — Mars Explorer</title>
+    <meta charset="UTF-8" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1ed;
+            color: #302a27;
+        }
+
+        header {
+            background: #8c3f2b;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 80px;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 15px 8px 0 0;
+            border: none;
+            border-radius: 5px;
+            background: #8c3f2b;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #682c1e;
+        }
+
+        .delete {
+            background: #a83232;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f7eee9;
+        }
+
+        .messages {
+            color: #a83232;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <header>
+        <h1>Управление миссиями</h1>
+        <p>Mars Explorer</p>
+    </header>
+
+    <main>
+
+        <h:link outcome="index" value="← На главную"/>
+
+        <h:messages styleClass="messages"/>
+
+        <section class="panel">
+            <h2>#{missionController.selectedId == null ? 'Добавить миссию' : 'Редактировать миссию'}</h2>
+
+            <h:form>
+
+                <label>Название миссии</label>
+                <h:inputText value="#{missionController.mission.name}"
+                             required="true"
+                             requiredMessage="Введите название миссии"/>
+
+                <label>Цель миссии</label>
+                <h:inputTextarea value="#{missionController.mission.objective}"
+                                 required="true"
+                                 requiredMessage="Введите цель миссии"
+                                 rows="4"/>
+
+                <label>Дата начала</label>
+                <h:inputText value="#{missionController.mission.startDate}"
+                             required="true"
+                             requiredMessage="Укажите дату начала">
+                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                </h:inputText>
+
+                <label>Дата окончания</label>
+                <h:inputText value="#{missionController.mission.endDate}">
+                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                </h:inputText>
+
+                <label>Марсоход</label>
+                <h:selectOneMenu value="#{missionController.selectedRoverId}"
+                                 required="true"
+                                 requiredMessage="Выберите марсоход">
+                    <f:selectItem itemLabel="Выберите марсоход"
+                                  itemValue="#{null}"
+                                  noSelectionOption="true"/>
+                    <f:selectItems value="#{missionController.rovers}"
+                                   var="rover"
+                                   itemValue="#{rover.id}"
+                                   itemLabel="#{rover.name}"/>
+                </h:selectOneMenu>
+
+                <h:commandButton value="Сохранить"
+                                 action="#{missionController.save}"/>
+
+                <h:commandButton value="Отмена"
+                                 action="#{missionController.cancel}"
+                                 immediate="true"/>
+
+            </h:form>
+        </section>
+
+        <section class="panel">
+            <h2>Список миссий</h2>
+
+            <h:form>
+                <h:dataTable value="#{missionController.missions}"
+                             var="mission"
+                             rendered="#{not empty missionController.missions}">
+
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{mission.id}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Название</f:facet>
+                        #{mission.name}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Цель</f:facet>
+                        #{mission.objective}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Начало</f:facet>
+                        #{mission.startDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Окончание</f:facet>
+                        #{mission.endDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Марсоход</f:facet>
+                        #{mission.rover.name}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Действия</f:facet>
+
+                        <h:commandButton value="Изменить"
+                                         action="#{missionController.edit(mission)}"/>
+
+                        <h:commandButton value="Удалить"
+                                         action="#{missionController.delete(mission.id)}"
+                                         onclick="return confirm('Удалить эту миссию?');"
+                                         styleClass="delete"/>
+                    </h:column>
+
+                </h:dataTable>
+
+                <h:outputText value="Миссии пока не добавлены."
+                              rendered="#{empty missionController.missions}"/>
+            </h:form>
+        </section>
+
+    </main>
+
+</h:body>
+</html>

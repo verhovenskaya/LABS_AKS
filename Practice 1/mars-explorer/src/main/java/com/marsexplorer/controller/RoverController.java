@@ -45,13 +45,13 @@ public class RoverController implements Serializable {
     }
 
     public void save() {
-        if (rover.getId() == null) {
+        if (selectedId == null) {
             roverService.create(rover);
         } else {
-            roverService.update(rover.getId(), rover);
+            roverService.update(selectedId, rover);
         }
 
-        rover = new Rover();
+        cancel();
     }
 
     public void edit(Rover selectedRover) {

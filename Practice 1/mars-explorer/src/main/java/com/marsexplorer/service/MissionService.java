@@ -21,7 +21,9 @@ public class MissionService {
     public List<Mission> findAll() {
         return entityManager
                 .createQuery(
-                        "SELECT m FROM Mission m ORDER BY m.id",
+                        "SELECT DISTINCT m FROM Mission m " +
+                        "JOIN FETCH m.rover " +
+                        "ORDER BY m.id",
                         Mission.class
                 )
                 .getResultList();

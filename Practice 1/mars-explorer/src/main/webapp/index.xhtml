@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+<h:head>
+    <title>Mars Explorer</title>
+    <meta charset="UTF-8" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1ed;
+            color: #302a27;
+        }
+
+        header {
+            background: #8c3f2b;
+            color: white;
+            padding: 30px 50px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #f4ddd3;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h2 {
+            color: #8c3f2b;
+        }
+
+        .card p {
+            line-height: 1.5;
+            color: #665d58;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 18px;
+            background: #8c3f2b;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card a:hover {
+            background: #682c1e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #827872;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <header>
+        <h1>Mars Explorer</h1>
+        <p>Система управления марсоходами и научными исследованиями Марса</p>
+    </header>
+
+    <main>
+        <h2>Панель управления</h2>
+        <p>Выберите раздел для работы с данными.</p>
+
+        <div class="cards">
+
+            <section class="card">
+                <h2>Марсоходы</h2>
+                <p>Просмотр, добавление, редактирование и удаление марсоходов.</p>
+                <h:link outcome="rovers" value="Перейти к марсоходам"/>
+            </section>
+
+            <section class="card">
+                <h2>Миссии</h2>
+                <p>Управление космическими миссиями и назначенными марсоходами.</p>
+                <h:link outcome="missions" value="Перейти к миссиям"/>
+            </section>
+
+            <section class="card">
+                <h2>Исследования</h2>
+                <p>Управление научными исследованиями и их результатами.</p>
+                <h:link outcome="researches" value="Перейти к исследованиям"/>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        Mars Explorer — Jakarta EE Application
+    </footer>
+
+</h:body>
+</html>

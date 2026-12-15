@@ -1,10 +1,12 @@
-
 package com.marsexplorer.controller;
 
 import com.marsexplorer.entity.Rover;
 import com.marsexplorer.service.RoverService;
 
 import jakarta.ejb.EJB;
+import jakarta.ejb.EJBException;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
@@ -21,7 +23,6 @@ public class RoverController implements Serializable {
     private RoverService roverService;
 
     private Rover rover = new Rover();
-
     private Long selectedId;
 
     public List<Rover> getRovers() {
@@ -44,14 +45,31 @@ public class RoverController implements Serializable {
         this.selectedId = selectedId;
     }
 
-    public void save() {
-        if (selectedId == null) {
-            roverService.create(rover);
-        } else {
-            roverService.update(selectedId, rover);
-        }
+    public String save() {
+        try {
+            if (selectedId == null) {
+                roverService.create(rover);
+                addMessage(FacesMessage.SEVERITY_INFO,
+                        "Марсоход успешно создан.");
+            } else {
+                roverService.update(selectedId, rover);
+                addMessage(FacesMessage.SEVERITY_INFO,
+                        "Изменения успешно сохранены.");
+            }
 
-        cancel();
+            cancel();
+            FacesContext.getCurrentInstance()
+                    .getExternalContext()
+                    .getFlash()
+                    .setKeepMessages(true);
+
+            return "rovers?faces-redirect=true";
+
+        } catch (EJBException | IllegalArgumentException |
+                 IllegalStateException e) {
+            addMessage(FacesMessage.SEVERITY_ERROR, getErrorMessage(e));
+            return null;
+        }
     }
 
     public void edit(Rover selectedRover) {
@@ -65,12 +83,49 @@ public class RoverController implements Serializable {
         selectedId = selectedRover.getId();
     }
 
-    public void delete(Long id) {
-        roverService.delete(id);
+    public String delete(Long id) {
+        try {
+            roverService.delete(id);
+
+            addMessage(FacesMessage.SEVERITY_INFO,
+                    "Марсоход успешно удалён.");
+
+            FacesContext.getCurrentInstance()
+                    .getExternalContext()
+                    .getFlash()
+                    .setKeepMessages(true);
+
+            return "rovers?faces-redirect=true";
+
+        } catch (EJBException | IllegalArgumentException |
+                 IllegalStateException e) {
+            addMessage(FacesMessage.SEVERITY_ERROR, getErrorMessage(e));
+            return null;
+        }
     }
 
     public void cancel() {
         rover = new Rover();
         selectedId = null;
+    }
+
+    private void addMessage(FacesMessage.Severity severity, String text) {
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(severity, text, null));
+    }
+
+    private String getErrorMessage(Exception exception) {
+        Throwable cause = exception;
+
+        while (cause != null) {
+            if (cause instanceof IllegalArgumentException ||
+                    cause instanceof IllegalStateException) {
+                return cause.getMessage();
+            }
+            cause = cause.getCause();
+        }
+
+        return "Не удалось выполнить операцию. Проверьте введённые данные "
+                + "и наличие связанных записей.";
     }
 }

@@ -14,9 +14,18 @@
         }
 
         header {
-            background: #8c3f2b;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(140, 63, 43, 0.82),
+                    rgba(60, 20, 10, 0.70)
+                ),
+                url("images/mars.jpg") center / cover no-repeat;
+
             color: white;
-            padding: 30px 50px;
+            padding: 40px 50px;
+            min-height: 130px;
+            box-sizing: border-box;
         }
 
         header h1 {

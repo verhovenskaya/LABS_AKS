@@ -3,13 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <title>Mars Explorer — Rovers</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1ed;
+            color: #302a27;
+        }
+
+        h1 {
+            background: #8c3f2b;
+            color: white;
+            padding: 25px 40px;
+            margin: 0 0 35px 0;
+            font-size: 28px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Сообщения */
+        .success-message {
+            color: #2e7d32;
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin: 0 auto 15px auto;
+            max-width: 1060px;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: #a83232;
+            background: #fdecea;
+            border: 1px solid #f5c6c6;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin: 0 auto 15px auto;
+            max-width: 1060px;
+            font-weight: bold;
+        }
+
+        /* Ссылка «Добавить ровера» */
+        .add-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 20px 20px;
+            padding: 10px 20px;
+            min-height: 42px;
+            background: #8c3f2b;
+            color: white;
+            border: 2px solid #8c3f2b;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .add-link:hover {
+            background: #682c1e;
+            border-color: #682c1e;
+        }
+
+        .add-link:active {
+            transform: translateY(1px);
+        }
+
+        /* Таблица */
+        table {
+            width: calc(100% - 40px);
+            max-width: 1060px;
+            margin: 0 auto 35px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            border: none;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f7eee9;
+            font-weight: bold;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Действия */
+        td.actions-cell {
+            white-space: nowrap;
+        }
+
+        .edit-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            min-height: 36px;
+            background: #8c3f2b;
+            color: white;
+            border: 2px solid #8c3f2b;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            box-sizing: border-box;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-link:hover {
+            background: #682c1e;
+            border-color: #682c1e;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .edit-link:active {
+            transform: translateY(0);
+        }
+
+        /* Форма удаления — в строку с ссылкой «Изменить» */
+        .delete-form {
+            display: inline-block;
+            margin: 0 0 0 8px;
+        }
+
+        .delete-btn {
+            padding: 8px 14px;
+            min-height: 36px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: 2px solid #a83232;
+            background: #a83232;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .delete-btn:hover {
+            background: #872828;
+            border-color: #872828;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .delete-btn:active {
+            transform: translateY(0);
+        }
+    </style>
 </head>
 <body>
+
     <h1>Mars Explorer — Список роверов</h1>
 
-    <a th:href="@{/rovers/new}">Добавить ровера</a>
+    <!-- Сообщения -->
+    <div th:if="${successMessage}"
+         th:text="${successMessage}"
+         class="success-message">
+    </div>
 
-    <table border="1">
+    <div th:if="${errorMessage}"
+         th:text="${errorMessage}"
+         class="error-message">
+    </div>
+
+    <a th:href="@{/rovers/new}" class="add-link">Добавить ровера</a>
+
+    <table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -20,6 +196,7 @@
                 <th>Действия</th>
             </tr>
         </thead>
+
         <tbody>
             <tr th:each="rover : ${rovers}">
                 <td th:text="${rover.id}"></td>
@@ -27,16 +204,22 @@
                 <td th:text="${rover.launchYear}"></td>
                 <td th:text="${rover.status}"></td>
                 <td th:text="${rover.landingDate}"></td>
-                <td>
-                    <a th:href="@{/rovers/edit/{id}(id=${rover.id})}">Изменить</a>
+
+                <td class="actions-cell">
+                    <a th:href="@{/rovers/edit/{id}(id=${rover.id})}"
+                       class="edit-link">
+                        Изменить
+                    </a>
 
                     <form th:action="@{/rovers/delete/{id}(id=${rover.id})}"
-                          method="post">
-                        <button type="submit">Удалить</button>
+                          method="post"
+                          class="delete-form">
+                        <button type="submit" class="delete-btn">Удалить</button>
                     </form>
                 </td>
             </tr>
         </tbody>
     </table>
+
 </body>
 </html>
